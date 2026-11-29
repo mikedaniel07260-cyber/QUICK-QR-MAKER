@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+          <meta charset="UTF-8">  
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+          <meta name="theme-color" content="#ffffff">  
+          <meta name="description" content="Créez, personnalisez et téléchargez vos QR codes gratuitement avec QuickQR."> 
+          <title>QuickQR — Générateur de QR codes</title>  
+          <link rel="stylesheet" href="style.css">  
+          <script src="qrcode.min.js"></script>
+          <script src="script.js" defer></script>
+    </head>
+    <body>  
+        <header class="navbar">    
+            <div class="nav-inner">      
+                <a href="#" class="brand" aria-label="QuickQR accueil">        
+                    <span class="brand-icon">          
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">            
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>            
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>            
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>            
+                            <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 19v2M17 20h1"/>          
+                        </svg>        
+                    </span>        
+                    <span>Quick<span class="brand-accent">QR</span></span>      
+                </a>      
+                <nav class="nav-links" aria-label="Navigation principale">        
+                    <a class="nav-link active" href="#accueil">Accueil</a>        
+                    <a class="nav-link" href="#apropos">À propos</a>        
+                    <a class="nav-link" href="#faq">FAQ</a>      
+                </nav>      
+                <span class="free-badge">        
+                    <span class="bolt">ϟ</span>        
+                        Gratuit      
+                </span>    
+            </div>  
+        </header>  
+        <main class="container" id="accueil">    
+            <section class="hero">      
+                <span class="eyebrow">GÉNÉRATEUR DE QR CODES</span>      
+                <h1>        Transformez votre contenu<br class="desktop-break">        en <span>QR code</span> en quelques secondes     
+                </h1>      
+                <p>  Un outil simple, rapide et gratuit pour créer, personnaliser et télécharger<br class="desktop-break"> vos QR codes. Idéal pour partager des liens, des textes et bien plus encore.      
+                </p>    
+            </section>    
+            <section class="workspace">      
+                <!-- PANNEAU DE CONFIGURATION -->      
+                <form id="qrForm" class="panel settings-panel">        
+                    <div class="section-heading">          
+                        <span class="step">1</span>          
+                        <div>            
+                            <h2>Votre contenu</h2>            
+                            <p>Saisissez un texte, une URL ou tout autre contenu.</p>          
+                        </div>        
+                    </div>        
+                    <div class="textarea-wrap">          
+                        <textarea id="qrText" maxlength="2000" placeholder="https://exemple.com" aria-label="Texte ou URL à convertir" required>     
+                        </textarea>          
+                        <span class="character-count" id="charCount">0 / 2000</span>        
+                    </div>        
+                    <div class="section-heading customization-heading">          
+                        <span class="step">2</span>          
+                        <div>            
+                            <h2>Personnalisation</h2>            
+                            <p>Choisissez les couleurs et la taille de votre QR code.</p>          
+                        </div>        
+                    </div>        
+                    <div class="customization-grid">          
+                        <div class="option-card">            
+                            <label for="darkColor">Couleur du QR code</label>            
+                            <div class="color-control">              
+                                <input type="color" id="darkColor" value="#000000">              
+                                <span id="darkHex">#000000</span>            
+                            </div>          
+                        </div>          
+                        <div class="option-card">            
+                            <label for="lightColor">Couleur de fond</label>            
+                            <div class="color-control">              
+                                <input type="color" id="lightColor" value="#FFFFFF">              
+                                <span id="lightHex">#FFFFFF</span>            
+                            </div>          
+                        </div>          
+                        <div class="option-card size-card">            
+                            <label for="qrSize">Taille</label>            
+                            <select id="qrSize">              
+                                <option value="180">Petite (180 px)</option>              
+                                <option value="240" selected>Moyenne (240 px)</option>              
+                                <option value="320">Grande (320 px)</option>              
+                                <option value="400">Très grande (400 px)</option>            
+                            </select>          
+                        </div>        
+                    </div>        
+                    <button type="submit" class="btn btn-primary" id="generateBtn">          
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">            
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>            
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>            
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>            
+                            <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 19v2"/>          
+                        </svg>          
+                        <span>Générer mon QR code</span>          
+                        <span class="button-arrow">→</span>        
+                    </button>        
+                    <p class="privacy-note">          
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">            
+                            <rect x="5" y="10" width="14" height="11" rx="2"/>            
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>          
+                        </svg> 
+                        Votre contenu est traité dans votre navigateur.        
+                    </p>      
+                </form>      
+                <!-- PANNEAU D'APERÇU -->      
+                <section class="panel preview-panel" aria-labelledby="previewTitle">        
+                    <div class="section-heading preview-heading">          
+                        <span class="preview-icon">            
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">              
+                                <rect x="3" y="3" width="7" height="7" rx="1"/>              
+                                <rect x="14" y="3" width="7" height="7" rx="1"/>              
+                                <rect x="3" y="14" width="7" height="7" rx="1"/>              
+                                <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 19v2"/>            
+                            </svg>          
+                        </span>          
+                        <div>            
+                            <h2 id="previewTitle">Votre QR code</h2>            
+                            <p>Votre code apparaîtra ici après génération.</p>          
+                        </div>        
+                    </div>        
+                    <div class="qr-stage">          
+                        <div id="qrPlaceholder" class="placeholder">            
+                            <div class="placeholder-icon">              
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">                
+                                    <rect x="3" y="3" width="7" height="7" rx="1"/>                
+                                    <rect x="14" y="3" width="7" height="7" rx="1"/>                
+                                    <rect x="3" y="14" width="7" height="7" rx="1"/>                
+                                    <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 19v2"/>              
+                                </svg>            
+                            </div>            
+                            <p>Votre QR code vous attend</p>            
+                            <span>Saisissez un contenu pour commencer.</span>          
+                        </div>          
+                        <div id="qrcode" class="qr-output" role="img" aria-label="Aperçu du QR code généré" hidden></div>        
+                    </div>        
+                    <div class="preview-actions">          
+                        <button type="button" id="downloadBtn" class="btn btn-download" disabled>            
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">              
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>              
+                                <path d="m7 10 5 5 5-5M12 15V3"/>            
+                            </svg>  
+                            Télécharger en PNG 
+                        </button>          
+                        <button type="button" id="copyBtn" class="btn btn-copy" aria-label="Copier le QR code" title="Copier le QR code" disabled>            
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">              
+                                <rect x="8" y="8" width="13" height="13" rx="2"/>              
+                                <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>            
+                            </svg>          
+                        </button>        
+                    </div>        
+                    <p id="statusMessage" class="status-message" role="status" aria-live="polite">          
+                        <span class="info-dot">i</span>          En attente de votre contenu.        
+                    </p>      
+                </section>    
+            </section>    
+            <!-- AVANTAGES -->    
+             <section class="features" id="apropos">      
+                <article class="feature">        
+                    <span class="feature-icon blue">          
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">            
+                            <path d="m13 2-3 8H5l6 12 3-9h5L13 2z"/>          
+                        </svg>        
+                    </span>        
+                    <div>          
+                        <h3>Rapide</h3>          
+                        <p>Générez votre QR code en quelques secondes seulement.</p>        
+                    </div>      
+                </article>      
+                <article class="feature">        
+                    <span class="feature-icon purple">          
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">            
+                            <circle cx="12" cy="12" r="9"/>            
+                            <path d="M12 3v3M21 12h-3M12 21v-3M3 12h3"/>            
+                            <circle cx="12" cy="12" r="3"/>          
+                        </svg>        
+                    </span>        
+                    <div>          
+                        <h3>Personnalisable</h3>          
+                        <p>Choisissez vos couleurs, votre taille et votre style.</p>        
+                    </div>      
+                </article>      
+                <article class="feature">        
+                    <span class="feature-icon green">          
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">            
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>            
+                            <path d="m7 10 5 5 5-5M12 15V3"/>          
+                        </svg>        
+                    </span>        
+                    <div>          
+                        <h3>Téléchargeable</h3>          
+                        <p>Exportez votre QR code en haute qualité au format PNG.</p>        
+                    </div>      
+                </article>      
+                <article class="feature">        
+                    <span class="feature-icon orange">          
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">            
+                            <rect x="6" y="2" width="12" height="20" rx="2"/>            
+                            <path d="M11 18h2"/>          
+                        </svg>        
+                    </span>        
+                    <div>          
+                        <h3>Responsive</h3>          
+                        <p>Utilisable sur tous vos appareils, ordinateur et mobile.</p>        
+                    </div>      
+                </article>    
+            </section>    
+            <section class="faq" id="faq">      
+                <h2>Questions fréquentes</h2>      
+                <details>        
+                    <summary>QuickQR est-il gratuit ?</summary>        
+                    <p>Oui. Cette version permet de générer et télécharger des QR codes gratuitement.</p>
+                </details>      
+                <details>        
+                    <summary>Mes données sont-elles envoyées à un serveur ?</summary>        
+                    <p>La génération est effectuée dans votre navigateur. La bibliothèque de génération est toutefois chargée depuis un CDN externe.</p>      
+                </details>      
+                <details>        
+                    <summary>Comment scanner mon QR code ?</summary>        
+                    <p>Utilisez l'appareil photo de votre téléphone ou une application de lecture de QR codes.</p>      
+                </details>    
+            </section>    
+            <p class="disclaimer"> Vérifiez toujours les liens encodés avant de partager vos QR codes. </p>  
+        </main>  
+        <footer class="footer">    
+            <div class="footer-inner">      
+                <a href="#accueil" class="brand footer-brand">        
+                    <span class="brand-icon">          
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">            
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>            
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>            
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>            
+                            <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 19v2"/>          
+                        </svg>        
+                    </span>        
+                    <span>Quick<span class="brand-accent">QR</span></span>      
+                </a>      
+                <span class="footer-divider"></span>      
+                <p>Un outil simple. Des possibilités infinies.</p>      
+                <p class="copyright">© <span id="year"></span> QuickQR</p>    
+            </div>  
+        </footer>
+    </body>
+</html>
+
